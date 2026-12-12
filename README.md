@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" width="96" height="96" alt="unslop-mind logo" />
+</p>
+
 # Unslop Mind
 
 > **One drop-in file that replaces single-stream AI guessing with five parallel thinking streams — distilled from Linus Torvalds, Elon Musk, Charlie Munger, John Carmack, and Richard Feynman.**

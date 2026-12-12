@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" width="96" height="96" alt="unslop-mind logo" />
+</p>
+
 # Unslop Mind
 
 > **Một file thả-vào-là-chạy thay thế kiểu đoán mò 1 luồng của AI bằng 5 luồng tư duy song song — chắt lọc từ Linus Torvalds, Elon Musk, Charlie Munger, John Carmack và Richard Feynman.**
