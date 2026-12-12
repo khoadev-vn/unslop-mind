@@ -1,4 +1,4 @@
-# Five Minds
+# Unslop Mind
 
 > **One drop-in file that replaces single-stream AI guessing with five parallel thinking streams — distilled from Linus Torvalds, Elon Musk, Charlie Munger, John Carmack, and Richard Feynman.**
 
@@ -24,9 +24,9 @@ That single stream creates the same predictable failure modes in every codebase:
 
 ---
 
-## The Five Minds
+## The Unslop Mind
 
-Instead of a slow essay or a linear checklist, **Five Minds** runs five orthogonal thinking streams in parallel before editing code:
+Instead of a slow essay or a linear checklist, **Unslop Mind** runs five orthogonal thinking streams in parallel before editing code:
 
 ```mermaid
 flowchart LR
@@ -75,8 +75,8 @@ See 4 full scenarios (feature, bug fix, refactor, pushing back on a bad design) 
 
 ### Option A — Claude Code Plugin (global)
 ```text
-/plugin marketplace add <your-github-user>/five-minds
-/plugin install five-minds@five-minds
+/plugin marketplace add <your-github-user>/unslop-mind
+/plugin install unslop-mind@unslop-mind
 ```
 
 ### Option B — Drop into a single project
@@ -84,10 +84,10 @@ Copy the file for your agent directly into your repo:
 
 | Agent / Tool | File |
 |--------------|------|
-| **Claude Code** | `CLAUDE.md` (or `skills/five-minds/SKILL.md`) |
+| **Claude Code** | `CLAUDE.md` (or `skills/unslop-mind/SKILL.md`) |
 | **Codex / OpenCode / Aider / Windsurf** | `AGENTS.md` |
-| **Gemini CLI / Antigravity** | `GEMINI.md` or `skills/five-minds/SKILL.md` |
-| **Cursor** | `.cursor/rules/five-minds.mdc` |
+| **Gemini CLI / Antigravity** | `GEMINI.md` or `skills/unslop-mind/SKILL.md` |
+| **Cursor** | `.cursor/rules/unslop-mind.mdc` |
 | **GitHub Copilot** | `.github/copilot-instructions.md` |
 
 ### Option C — One-command installer (all agents at once)
@@ -118,7 +118,7 @@ You will notice the behavioral shift on the first non-trivial prompt:
 
 ## When to Skip the Trace
 
-For trivial one-line edits (typos, formatting, simple renames), Five Minds explicitly skips the 5-line trace and executes directly — no ceremony when it isn't needed.
+For trivial one-line edits (typos, formatting, simple renames), Unslop Mind explicitly skips the 5-line trace and executes directly — no ceremony when it isn't needed.
 
 ---
 
@@ -135,17 +135,17 @@ Checks that every adapter file exists, is non-empty, contains valid plugin/marke
 ## Structure
 
 ```text
-five-minds/
+unslop-mind/
 ├── CLAUDE.md                        # Claude Code project rules
 ├── AGENTS.md                        # Codex / universal agent rules
 ├── GEMINI.md                        # Gemini CLI / Antigravity rules
-├── .cursor/rules/five-minds.mdc     # Cursor rule
+├── .cursor/rules/unslop-mind.mdc     # Cursor rule
 ├── .github/copilot-instructions.md  # GitHub Copilot instructions
 ├── .claude-plugin/
 │   ├── plugin.json                  # Claude Code plugin metadata
 │   └── marketplace.json             # Claude Code marketplace manifest
-├── skills/five-minds/SKILL.md       # Portable Agent Skill
-├── examples/BEFORE_AFTER.md         # 4 scenarios: Default AI vs. Five Minds
+├── skills/unslop-mind/SKILL.md       # Portable Agent Skill
+├── examples/BEFORE_AFTER.md         # 4 scenarios: Default AI vs. Unslop Mind
 ├── scripts/
 │   ├── install.sh                   # macOS / Linux installer
 │   ├── install.ps1                  # Windows PowerShell installer

@@ -1,4 +1,4 @@
-# Five Minds (GEMINI.md)
+# Unslop Mind (GEMINI.md)
 
 Five parallel coding thinking streams for Gemini CLI and Antigravity agents:
 

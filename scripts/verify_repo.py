@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency consistency checker for the five-minds rule pack."""
+"""Zero-dependency consistency checker for the unslop-mind rule pack."""
 
 from __future__ import annotations
 
@@ -11,11 +11,11 @@ REQUIRED_FILES = (
     "CLAUDE.md",
     "AGENTS.md",
     "GEMINI.md",
-    ".cursor/rules/five-minds.mdc",
+    ".cursor/rules/unslop-mind.mdc",
     ".github/copilot-instructions.md",
     ".claude-plugin/plugin.json",
     ".claude-plugin/marketplace.json",
-    "skills/five-minds/SKILL.md",
+    "skills/unslop-mind/SKILL.md",
     "examples/BEFORE_AFTER.md",
     "scripts/install.sh",
     "scripts/install.ps1",
@@ -28,9 +28,9 @@ STREAM_FILES = (
     "CLAUDE.md",
     "AGENTS.md",
     "GEMINI.md",
-    ".cursor/rules/five-minds.mdc",
+    ".cursor/rules/unslop-mind.mdc",
     ".github/copilot-instructions.md",
-    "skills/five-minds/SKILL.md",
+    "skills/unslop-mind/SKILL.md",
     "README.md",
     "README.vi.md",
 )

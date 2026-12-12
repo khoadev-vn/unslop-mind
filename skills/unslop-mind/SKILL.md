@@ -1,9 +1,9 @@
 ---
-name: five-minds
+name: unslop-mind
 description: Five parallel coding thinking streams distilled from Linus Torvalds ([DATA]), Elon Musk ([CUT]), Charlie Munger ([INVERT]), John Carmack ([GROUND]), and Richard Feynman ([PROOF]). Use on any non-trivial coding, architecture, refactoring, or debugging task to think clearly before editing, emit a 5-line Stream Trace, cut bloat, catch root failures, and prove results empirically.
 ---
 
-# Five Minds
+# Unslop Mind
 
 Run five parallel thinking streams on every non-trivial coding task:
 

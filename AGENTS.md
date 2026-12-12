@@ -1,4 +1,4 @@
-# Five Minds (AGENTS.md)
+# Unslop Mind (AGENTS.md)
 
 Universal cognitive operating system for AI coding agents (Codex, OpenCode, Aider, Windsurf, Cline, and compatible tools).
 

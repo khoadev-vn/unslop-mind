@@ -1,4 +1,4 @@
-# Five Minds — Copilot Instructions
+# Unslop Mind — Copilot Instructions
 
 Apply five parallel thinking streams on every non-trivial coding task:
 

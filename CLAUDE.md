@@ -1,4 +1,4 @@
-# Five Minds
+# Unslop Mind
 
 Five parallel thinking streams distilled from **Linus Torvalds**, **Elon Musk**, **Charlie Munger**, **John Carmack**, and **Richard Feynman** — built to rewire how an AI coding agent thinks before it writes a single line of code.
 

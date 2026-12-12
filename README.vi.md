@@ -1,4 +1,4 @@
-# Five Minds
+# Unslop Mind
 
 > **Một file thả-vào-là-chạy thay thế kiểu đoán mò 1 luồng của AI bằng 5 luồng tư duy song song — chắt lọc từ Linus Torvalds, Elon Musk, Charlie Munger, John Carmack và Richard Feynman.**
 
@@ -26,7 +26,7 @@ Hệ quả quen thuộc trong mọi dự án:
 
 ## 5 Luồng Tư Duy Song Song
 
-Thay vì checklist dài dòng, **Five Minds** chạy **5 luồng tư duy độc lập cùng lúc** trước khi chạm vào code:
+Thay vì checklist dài dòng, **Unslop Mind** chạy **5 luồng tư duy độc lập cùng lúc** trước khi chạm vào code:
 
 ```mermaid
 flowchart LR
@@ -75,18 +75,18 @@ Xem đủ 4 tình huống thực tế trong [examples/BEFORE_AFTER.md](examples/
 
 ### Cách A — Claude Code Plugin (dùng global)
 ```text
-/plugin marketplace add <your-github-user>/five-minds
-/plugin install five-minds@five-minds
+/plugin marketplace add <your-github-user>/unslop-mind
+/plugin install unslop-mind@unslop-mind
 ```
 
 ### Cách B — Thả file trực tiếp vào dự án
 
 | Agent / IDE | File sử dụng |
 |-------------|--------------|
-| **Claude Code** | `CLAUDE.md` (hoặc `skills/five-minds/SKILL.md`) |
+| **Claude Code** | `CLAUDE.md` (hoặc `skills/unslop-mind/SKILL.md`) |
 | **Codex / OpenCode / Aider / Windsurf** | `AGENTS.md` |
-| **Gemini CLI / Antigravity** | `GEMINI.md` hoặc `skills/five-minds/SKILL.md` |
-| **Cursor** | `.cursor/rules/five-minds.mdc` |
+| **Gemini CLI / Antigravity** | `GEMINI.md` hoặc `skills/unslop-mind/SKILL.md` |
+| **Cursor** | `.cursor/rules/unslop-mind.mdc` |
 | **GitHub Copilot** | `.github/copilot-instructions.md` |
 
 ### Cách C — Cài tự động cho mọi agent

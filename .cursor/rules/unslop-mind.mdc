@@ -1,10 +1,10 @@
 ---
-description: Five Minds — 5 parallel coding thinking streams distilled from Linus Torvalds, Elon Musk, Charlie Munger, John Carmack, and Richard Feynman.
+description: Unslop Mind — 5 parallel coding thinking streams distilled from Linus Torvalds, Elon Musk, Charlie Munger, John Carmack, and Richard Feynman.
 globs: "**/*"
 alwaysApply: true
 ---
 
-# Five Minds
+# Unslop Mind
 
 Before any non-trivial edit, run all five thinking streams and output a 5-line Stream Trace:
 

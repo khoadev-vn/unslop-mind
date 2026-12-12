@@ -1,4 +1,4 @@
-# Before vs. After — Five Minds in Action
+# Before vs. After — Unslop Mind in Action
 
 Concrete examples of how running the 5 thinking streams (`[DATA] [CUT] [INVERT] [GROUND] [PROOF]`) changes what an AI coding agent writes and says.
 
@@ -11,7 +11,7 @@ Concrete examples of how running the 5 thinking streams (`[DATA] [CUT] [INVERT] 
 - Stores `isRetrying`, `isPaid`, `isFailed`, `isCancelled` as 4 separate booleans — allowing impossible states like `isPaid: true, isFailed: true`.
 - Says: *"Done! Everything should work cleanly."* (never ran a test).
 
-### With Five Minds
+### With Unslop Mind
 ```text
 [DATA]   OrderStatus = "pending" | "paid" | "failed" | "cancelled" (one state, no boolean soup)
 [CUT]    No RetryManagerFactory or strategy hierarchy — one 24-line retryOrder() function
@@ -30,7 +30,7 @@ Result: 1 file changed, 28 lines total, zero impossible states, verified by a re
 - Adds `user?.profile?.name ?? ""` to silence the crash.
 - Bug silently corrupts downstream data instead of fixing why `user` was `undefined`.
 
-### With Five Minds
+### With Unslop Mind
 ```text
 [DATA]   getSessionUser() promises User | null, but caller assumed non-null User
 [CUT]    Remove the speculative optional chaining patch — fix the boundary once
@@ -46,7 +46,7 @@ Result: 1 file changed, 28 lines total, zero impossible states, verified by a re
 ### Default AI
 - Rewrites 5 files, renames variables everywhere, adds JSDoc blocks to trivial getters, breaks unrelated callers.
 
-### With Five Minds
+### With Unslop Mind
 ```text
 [DATA]   Input/output types stay unchanged; collapse duplicate status mapping into one lookup table
 [CUT]    Delete 3 identical switch blocks (72 lines -> 14 lines); add zero new abstractions
@@ -63,7 +63,7 @@ Result: 1 file changed, 28 lines total, zero impossible states, verified by a re
 - User: *"Add a cron job that polls our own database every second and emails admins if any row has `error = true`."*
 - Default AI: *"Great idea! Here is the cron setup..."*
 
-### With Five Minds
+### With Unslop Mind
 ```text
 [DATA]   Alert belongs to the error write event, not a polled table scan
 [CUT]    Skip the 1-second cron job and extra worker dependency entirely
