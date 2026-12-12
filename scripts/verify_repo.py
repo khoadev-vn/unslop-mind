@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Zero-dependency consistency checker for the five-minds rule pack."""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+REQUIRED_FILES = (
+    "CLAUDE.md",
+    "AGENTS.md",
+    "GEMINI.md",
+    ".cursor/rules/five-minds.mdc",
+    ".github/copilot-instructions.md",
+    ".claude-plugin/plugin.json",
+    "skills/five-minds/SKILL.md",
+    "examples/BEFORE_AFTER.md",
+    "scripts/install.sh",
+    "scripts/install.ps1",
+    "README.md",
+    "README.vi.md",
+    "LICENSE",
+)
+
+STREAM_FILES = (
+    "CLAUDE.md",
+    "AGENTS.md",
+    "GEMINI.md",
+    ".cursor/rules/five-minds.mdc",
+    ".github/copilot-instructions.md",
+    "skills/five-minds/SKILL.md",
+    "README.md",
+    "README.vi.md",
+)
+
+STREAM_TAGS = ("[DATA]", "[CUT]", "[INVERT]", "[GROUND]", "[PROOF]")
+
+
+def verify(repo_root: Path) -> list[str]:
+    errors: list[str] = []
+
+    for rel in REQUIRED_FILES:
+        path = repo_root / rel
+        if not path.is_file():
+            errors.append(f"MISSING: {rel}")
+        elif path.stat().st_size == 0:
+            errors.append(f"EMPTY: {rel}")
+
+    for rel in STREAM_FILES:
+        path = repo_root / rel
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        for tag in STREAM_TAGS:
+            if tag not in text:
+                errors.append(f"MISSING TAG {tag} in {rel}")
+
+    plugin_path = repo_root / ".claude-plugin" / "plugin.json"
+    if plugin_path.is_file():
+        try:
+            meta = json.loads(plugin_path.read_text(encoding="utf-8"))
+            for key in ("name", "version", "description", "skills"):
+                if key not in meta:
+                    errors.append(f"plugin.json missing key: {key}")
+        except json.JSONDecodeError as exc:
+            errors.append(f"Invalid JSON in plugin.json: {exc}")
+
+    return errors
+
+
+def main() -> int:
+    repo_root = Path(__file__).resolve().parent.parent
+    errors = verify(repo_root)
+    if errors:
+        for err in errors:
+            print(err, file=sys.stderr)
+        return 1
+    print(f"OK: {len(REQUIRED_FILES)} files verified and all 5 stream tags present across {len(STREAM_FILES)} adapters.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

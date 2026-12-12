@@ -1,0 +1,20 @@
+{
+  "name": "five-minds",
+  "version": "1.0.0",
+  "description": "Five parallel coding thinking streams distilled from Linus Torvalds, Elon Musk, Charlie Munger, John Carmack, and Richard Feynman — packaged as drop-in rules for AI coding agents.",
+  "author": {
+    "name": "Astrix"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ai-agents",
+    "claude-code",
+    "cursor",
+    "codex",
+    "prompt-engineering",
+    "skills",
+    "software-engineering",
+    "mental-models"
+  ],
+  "skills": "./skills/"
+}
