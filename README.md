@@ -160,4 +160,4 @@ unslop-mind/
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Built by **Astrix**.
+MIT — see [LICENSE](LICENSE). Built by **Nguyen Vo Anh Khoa**.

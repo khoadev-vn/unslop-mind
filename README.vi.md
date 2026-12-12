@@ -123,4 +123,4 @@ python scripts/verify_repo.py
 
 ## Giấy phép
 
-MIT — xem [LICENSE](LICENSE). Phát triển bởi **Astrix**.
+MIT — xem [LICENSE](LICENSE). Phát triển bởi **Nguyen Vo Anh Khoa**.
