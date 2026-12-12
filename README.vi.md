@@ -75,7 +75,7 @@ Xem đủ 4 tình huống thực tế trong [examples/BEFORE_AFTER.md](examples/
 
 ### Cách A — Claude Code Plugin (dùng global)
 ```text
-/plugin marketplace add <your-github-user>/unslop-mind
+/plugin marketplace add khoadev-vn/unslop-mind
 /plugin install unslop-mind@unslop-mind
 ```
 

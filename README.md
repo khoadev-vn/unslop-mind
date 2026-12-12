@@ -75,7 +75,7 @@ See 4 full scenarios (feature, bug fix, refactor, pushing back on a bad design) 
 
 ### Option A — Claude Code Plugin (global)
 ```text
-/plugin marketplace add <your-github-user>/unslop-mind
+/plugin marketplace add khoadev-vn/unslop-mind
 /plugin install unslop-mind@unslop-mind
 ```
 
