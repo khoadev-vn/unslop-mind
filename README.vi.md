@@ -1,20 +1,32 @@
 # Five Minds
 
-> **5 luồng tư duy song song chắt lọc từ Linus Torvalds, Elon Musk, Charlie Munger, John Carmack và Richard Feynman — đóng gói gọn nhẹ thả thẳng vào mọi AI Coding Agent.**
+> **Một file thả-vào-là-chạy thay thế kiểu đoán mò 1 luồng của AI bằng 5 luồng tư duy song song — chắt lọc từ Linus Torvalds, Elon Musk, Charlie Munger, John Carmack và Richard Feynman.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
-[![Works With](https://img.shields.io/badge/Agents-Claude%20Code%20%7C%20Cursor%20%7C%20Codex%20%7C%20Gemini%20%7C%20Copilot-blue.svg)](#cài-đặt)
+[![Agents](https://img.shields.io/badge/Hỗ%20trợ-Claude%20Code%20%7C%20Cursor%20%7C%20Codex%20%7C%20Gemini%20%7C%20Copilot-blue.svg)](#cài-đặt)
 [![CI](https://img.shields.io/badge/CI-verified-success.svg)](.github/workflows/ci.yml)
 
-AI bình thường chỉ có **1 luồng**: nghe yêu cầu → cắm đầu gõ code.
+[English](README.md) · [Tiếng Việt](README.vi.md) · [Ví dụ Trước vs. Sau](examples/BEFORE_AFTER.md)
 
-**Five Minds** ép AI chạy **5 luồng tư duy song song** trước khi chạm vào file — và thể hiện toàn bộ suy nghĩ trong đúng **5 dòng Stream Trace**.
+---
 
-[English (README.md)](README.md) · [Ví dụ Trước vs. Sau](examples/BEFORE_AFTER.md)
+## Vấn đề
+
+Hầu hết AI coding agent chỉ có **1 luồng suy nghĩ**: nghe yêu cầu → cắm đầu gõ code ngay.
+
+Hệ quả quen thuộc trong mọi dự án:
+
+- **Sai cấu trúc dữ liệu** → `if/else` lồng 5 tầng và đống cờ boolean dễ sinh trạng thái vô lý.
+- **Thiên kiến viết thêm** → đẻ ra hàng loạt Factory/Wrapper/Service cho việc chỉ cần 1 hàm 20 dòng.
+- **Lạc quan mù & nịnh bợ** → khen cả ý tưởng có lỗ hổng rõ ràng, vá triệu chứng thay vì sửa gốc.
+- **Không đọc ngữ cảnh thật** → tự viết hàm trùng lặp mà không xem codebase đã có gì.
+- **Nói suông** → bảo *"xong rồi, chắc chạy ổn"* dù chưa chạy lệnh kiểm chứng nào.
 
 ---
 
 ## 5 Luồng Tư Duy Song Song
+
+Thay vì checklist dài dòng, **Five Minds** chạy **5 luồng tư duy độc lập cùng lúc** trước khi chạm vào code:
 
 ```mermaid
 flowchart LR
@@ -33,31 +45,51 @@ flowchart LR
 
 | Luồng | Tư duy từ | Câu hỏi cốt lõi |
 |-------|-----------|-----------------|
-| **`[DATA]`** | **Linus Torvalds** | Cấu trúc dữ liệu / state nào khiến đống `if/else` tự biến mất? |
-| **`[CUT]`** | **Elon Musk** | Wrapper, flag, class hay yêu cầu nào xóa được trước khi code? |
+| **`[DATA]`** | **Linus Torvalds** | Cấu trúc dữ liệu / state nào khiến trạng thái sai không thể tồn tại? |
+| **`[CUT]`** | **Elon Musk** | Wrapper, flag, class hay yêu cầu nào xóa/gộp được trước khi code? |
 | **`[INVERT]`** | **Charlie Munger** | Đoạn này sẽ nổ kiểu gì? Có đang vá ngọn hoặc nịnh ý tưởng sai không? |
 | **`[GROUND]`** | **John Carmack** | Repo đã có sẵn gì để tái sử dụng trong 1 hàm phẳng, dễ đọc? |
 | **`[PROOF]`** | **Richard Feynman** | Cái gì đã kiểm chứng, cái gì đang đoán? Lệnh nào chứng minh cả path lỗi? |
 
 ---
 
-## Nhìn thực tế khi AI trả lời
+## 5 Dòng Stream Trace Trước Khi Sửa Code
 
-Thay vì đẻ ra 4 file boilerplate rối rắm, AI chạy đúng 5 dòng tư duy rồi mới sửa gọn:
+Với mọi task đáng kể, AI xuất đúng **5 dòng ngắn gọn** trước khi chạm vào file:
 
 ```text
-[DATA]   OrderStatus = "pending" | "paid" | "failed" | "cancelled" (bỏ cờ boolean rời rạc)
+[DATA]   OrderStatus = "pending" | "paid" | "failed" | "cancelled" (bỏ 4 cờ rời rạc)
 [CUT]    Không tạo RetryManagerFactory — viết đúng 1 hàm retryOrder() 24 dòng
 [INVERT] Webhook gọi trùng 2 lần? Chặn bằng idempotency key + từ chối nếu đã paid
 [GROUND] Dùng lại withTx() trong src/db/tx.ts theo đúng style lỗi của repo
 [PROOF]  Chạy unit test: retry 2 lần chỉ trừ tiền 1 lần
 ```
 
+Bạn đọc toàn bộ hướng đi của AI trong **5 giây** và chặn ngay giả định sai *trước* khi nó sửa 10 file.
+
 Xem đủ 4 tình huống thực tế trong [examples/BEFORE_AFTER.md](examples/BEFORE_AFTER.md).
 
 ---
 
 ## Cài đặt
+
+### Cách A — Claude Code Plugin (dùng global)
+```text
+/plugin marketplace add <your-github-user>/five-minds
+/plugin install five-minds@five-minds
+```
+
+### Cách B — Thả file trực tiếp vào dự án
+
+| Agent / IDE | File sử dụng |
+|-------------|--------------|
+| **Claude Code** | `CLAUDE.md` (hoặc `skills/five-minds/SKILL.md`) |
+| **Codex / OpenCode / Aider / Windsurf** | `AGENTS.md` |
+| **Gemini CLI / Antigravity** | `GEMINI.md` hoặc `skills/five-minds/SKILL.md` |
+| **Cursor** | `.cursor/rules/five-minds.mdc` |
+| **GitHub Copilot** | `.github/copilot-instructions.md` |
+
+### Cách C — Cài tự động cho mọi agent
 
 **Windows (PowerShell):**
 ```powershell
@@ -69,13 +101,15 @@ Xem đủ 4 tình huống thực tế trong [examples/BEFORE_AFTER.md](examples/
 ./scripts/install.sh /duong-dan/toi/du-an
 ```
 
-| Agent / IDE | File sử dụng |
-|-------------|--------------|
-| **Claude Code** | `CLAUDE.md` (hoặc `.claude-plugin/plugin.json` / `skills/five-minds/SKILL.md`) |
-| **Codex / OpenCode / Aider / Windsurf** | `AGENTS.md` |
-| **Gemini CLI / Antigravity** | `GEMINI.md` hoặc `skills/five-minds/SKILL.md` |
-| **Cursor** | `.cursor/rules/five-minds.mdc` |
-| **GitHub Copilot** | `.github/copilot-instructions.md` |
+---
+
+## Dấu hiệu nhận biết AI đang hoạt động đúng
+
+- **Diff ngắn và phẳng hơn** — ít đẻ file mới, wrapper hay helper thừa.
+- **Chốt dữ liệu rõ trước khi viết nhánh `if/else`**.
+- **Dám phản biện thẳng** khi yêu cầu có lỗi thiết kế rõ ràng.
+- **Sửa đúng chỗ cần sửa**, tái sử dụng hàm sẵn có của repo.
+- **Luôn có bằng chứng chạy thật** trước khi báo xong.
 
 ---
 

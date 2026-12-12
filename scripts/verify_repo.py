@@ -14,6 +14,7 @@ REQUIRED_FILES = (
     ".cursor/rules/five-minds.mdc",
     ".github/copilot-instructions.md",
     ".claude-plugin/plugin.json",
+    ".claude-plugin/marketplace.json",
     "skills/five-minds/SKILL.md",
     "examples/BEFORE_AFTER.md",
     "scripts/install.sh",
@@ -65,6 +66,16 @@ def verify(repo_root: Path) -> list[str]:
                     errors.append(f"plugin.json missing key: {key}")
         except json.JSONDecodeError as exc:
             errors.append(f"Invalid JSON in plugin.json: {exc}")
+
+    marketplace_path = repo_root / ".claude-plugin" / "marketplace.json"
+    if marketplace_path.is_file():
+        try:
+            mp = json.loads(marketplace_path.read_text(encoding="utf-8"))
+            for key in ("name", "owner", "plugins"):
+                if key not in mp:
+                    errors.append(f"marketplace.json missing key: {key}")
+        except json.JSONDecodeError as exc:
+            errors.append(f"Invalid JSON in marketplace.json: {exc}")
 
     return errors
 

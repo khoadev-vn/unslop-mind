@@ -1,0 +1,23 @@
+{
+  "name": "five-minds",
+  "owner": {
+    "name": "Astrix"
+  },
+  "plugins": [
+    {
+      "name": "five-minds",
+      "source": "./",
+      "description": "Five parallel coding thinking streams distilled from Linus Torvalds, Elon Musk, Charlie Munger, John Carmack, and Richard Feynman.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": [
+        "ai-agents",
+        "claude-code",
+        "cursor",
+        "codex",
+        "skills",
+        "mental-models"
+      ]
+    }
+  ]
+}
