@@ -15,7 +15,7 @@ Usage: install.sh [TARGET] [--force] [--backup] [--agent <all|claude|cursor|code
 Options:
   TARGET                 Target repository directory (default: .)
   --force                Overwrite existing rule files
-  --backup               Save existing files to <file>.bak before overwriting
+  --backup               Save existing files to <file>.bak (then .bak.1, ...) before overwriting
   --agent <name>         Install only for a specific agent (default: all)
   -h, --help             Show this help message
 EOF
@@ -64,22 +64,56 @@ if [[ "$RESOLVED_TARGET" == "$REPO_DIR" ]]; then
   exit 1
 fi
 
+SOURCES=()
+DESTS=()
+
 install_file() {
-  local src="$1"
-  local rel_dst="$2"
-  local dst="$RESOLVED_TARGET/$rel_dst"
-  local dst_dir
-  dst_dir="$(dirname -- "$dst")"
+  SOURCES+=("$1")
+  DESTS+=("$2")
+}
 
-  mkdir -p -- "$dst_dir"
+# Refuse anything that would make a copy fail halfway or land somewhere else.
+check_destination() {
+  local rel_dst="$1"
+  local path="$RESOLVED_TARGET"
+  local parts i
+  IFS=/ read -r -a parts <<< "$rel_dst"
 
-  if [[ -e "$dst" ]]; then
-    if [[ "$BACKUP" -eq 1 ]]; then
-      cp -- "$dst" "${dst}.bak"
-    elif [[ "$FORCE" -ne 1 ]]; then
-      echo "Refusing to overwrite existing '$rel_dst' (use --force or --backup)." >&2
+  for i in "${!parts[@]}"; do
+    path="$path/${parts[$i]}"
+    if [[ -L "$path" ]]; then
+      echo "Refusing to write through the link '$path' (it could change files elsewhere)." >&2
       exit 1
     fi
+    if [[ $i -lt $((${#parts[@]} - 1)) && -e "$path" && ! -d "$path" ]]; then
+      echo "Refusing to install: '$path' is a file, but a folder is needed there." >&2
+      exit 1
+    fi
+  done
+
+  if [[ -d "$path" ]]; then
+    echo "Refusing to install: '$path' is a folder, but a file is needed there." >&2
+    exit 1
+  fi
+  if [[ -e "$path" && "$FORCE" -ne 1 ]]; then
+    echo "Refusing to overwrite existing '$rel_dst' (use --force or --backup)." >&2
+    exit 1
+  fi
+}
+
+copy_file() {
+  local src="$1"
+  local dst="$RESOLVED_TARGET/$2"
+
+  mkdir -p -- "$(dirname -- "$dst")"
+
+  if [[ "$BACKUP" -eq 1 && -e "$dst" ]]; then
+    local bak="${dst}.bak" n=1
+    while [[ -e "$bak" || -L "$bak" ]]; do
+      bak="${dst}.bak.$n"
+      n=$((n + 1))
+    done
+    cp -- "$dst" "$bak"
   fi
 
   cp -- "$src" "$dst"
@@ -118,5 +152,12 @@ case "$AGENT" in
     exit 2
     ;;
 esac
+
+for rel_dst in "${DESTS[@]}"; do
+  check_destination "$rel_dst"
+done
+for i in "${!DESTS[@]}"; do
+  copy_file "${SOURCES[$i]}" "${DESTS[$i]}"
+done
 
 echo "Installed unslop-mind ($AGENT) into: $RESOLVED_TARGET"
