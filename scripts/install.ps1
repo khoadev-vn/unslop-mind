@@ -22,7 +22,47 @@ if ($Backup) {
     $Force = $true
 }
 
+$Planned = New-Object System.Collections.Generic.List[object]
+
 function Install-RuleFile {
+    param(
+        [string]$SourcePath,
+        [string]$RelativeDest
+    )
+
+    $Planned.Add(@{ Source = $SourcePath; Dest = $RelativeDest })
+}
+
+# Refuse anything that would make a copy fail halfway or land somewhere else.
+function Test-Destination {
+    param([string]$RelativeDest)
+
+    $Path = $ResolvedTarget
+    $Parts = $RelativeDest.Split('\')
+    for ($i = 0; $i -lt $Parts.Count; $i++) {
+        $Path = Join-Path -Path $Path -ChildPath $Parts[$i]
+        $Item = Get-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue
+        if (-not $Item) {
+            return
+        }
+        # LinkType, not the ReparsePoint attribute: OneDrive placeholders have that too.
+        if ($Item.LinkType -in "SymbolicLink", "Junction") {
+            throw "Refusing to write through the link '$Path' (it could change files elsewhere)."
+        }
+        if ($i -lt $Parts.Count - 1 -and -not $Item.PSIsContainer) {
+            throw "Refusing to install: '$Path' is a file, but a folder is needed there."
+        }
+    }
+
+    if ($Item.PSIsContainer) {
+        throw "Refusing to install: '$Path' is a folder, but a file is needed there."
+    }
+    if (-not $Force) {
+        throw "Refusing to overwrite existing '$RelativeDest' (use -Force or -Backup)."
+    }
+}
+
+function Copy-RuleFile {
     param(
         [string]$SourcePath,
         [string]$RelativeDest
@@ -35,16 +75,12 @@ function Install-RuleFile {
         New-Item -ItemType Directory -Force -Path $DestDir | Out-Null
     }
 
-    if (Test-Path -LiteralPath $DestPath) {
-        if ($Backup) {
-            $BakPath = "$DestPath.bak"
-            for ($n = 1; Test-Path -LiteralPath $BakPath; $n++) {
-                $BakPath = "$DestPath.bak.$n"
-            }
-            Copy-Item -LiteralPath $DestPath -Destination $BakPath
-        } elseif (-not $Force) {
-            throw "Refusing to overwrite existing '$RelativeDest' (use -Force or -Backup)."
+    if ($Backup -and (Test-Path -LiteralPath $DestPath)) {
+        $BakPath = "$DestPath.bak"
+        for ($n = 1; Test-Path -LiteralPath $BakPath; $n++) {
+            $BakPath = "$DestPath.bak.$n"
         }
+        Copy-Item -LiteralPath $DestPath -Destination $BakPath
     }
 
     Copy-Item -LiteralPath $SourcePath -Destination $DestPath -Force
@@ -80,6 +116,13 @@ switch ($Agent) {
     "copilot" {
         Install-RuleFile (Join-Path $RepoDir ".github\copilot-instructions.md") ".github\copilot-instructions.md"
     }
+}
+
+foreach ($File in $Planned) {
+    Test-Destination $File.Dest
+}
+foreach ($File in $Planned) {
+    Copy-RuleFile $File.Source $File.Dest
 }
 
 Write-Host "Installed unslop-mind ($Agent) into: $ResolvedTarget"
