@@ -37,7 +37,11 @@ function Install-RuleFile {
 
     if (Test-Path -LiteralPath $DestPath) {
         if ($Backup) {
-            Copy-Item -LiteralPath $DestPath -Destination ($DestPath + ".bak") -Force
+            $BakPath = "$DestPath.bak"
+            for ($n = 1; Test-Path -LiteralPath $BakPath; $n++) {
+                $BakPath = "$DestPath.bak.$n"
+            }
+            Copy-Item -LiteralPath $DestPath -Destination $BakPath
         } elseif (-not $Force) {
             throw "Refusing to overwrite existing '$RelativeDest' (use -Force or -Backup)."
         }
