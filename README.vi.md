@@ -129,6 +129,12 @@ python scripts/verify_repo.py
 
 ---
 
+## Ghi nhận đóng góp
+
+- Cảm ơn [@DongDuong2001](https://github.com/DongDuong2001) đã test kỹ và mở [#1](https://github.com/khoadev-vn/unslop-mind/issues/1) chỉ ra lỗi installer `v1.0.0` và đường dẫn `SKILL.md`.
+
+---
+
 ## Giấy phép
 
 MIT — xem [LICENSE](LICENSE). Phát triển bởi **Nguyen Vo Anh Khoa**.

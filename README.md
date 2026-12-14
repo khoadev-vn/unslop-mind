@@ -166,6 +166,12 @@ unslop-mind/
 
 ---
 
+## Acknowledgments
+
+- Thanks to [@DongDuong2001](https://github.com/DongDuong2001) for reporting and detailing the `v1.0.0` installer and `SKILL.md` path issues in [#1](https://github.com/khoadev-vn/unslop-mind/issues/1).
+
+---
+
 ## License
 
 MIT — see [LICENSE](LICENSE). Built by **Nguyen Vo Anh Khoa**.
