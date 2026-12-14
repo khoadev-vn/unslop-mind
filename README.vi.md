@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 [![Agents](https://img.shields.io/badge/Hỗ%20trợ-Claude%20Code%20%7C%20Cursor%20%7C%20Codex%20%7C%20Gemini%20%7C%20Copilot-blue.svg)](#cài-đặt)
-[![CI](https://img.shields.io/badge/CI-verified-success.svg)](.github/workflows/ci.yml)
+[![CI](https://github.com/khoadev-vn/unslop-mind/actions/workflows/ci.yml/badge.svg)](https://github.com/khoadev-vn/unslop-mind/actions/workflows/ci.yml)
 
 [English](README.md) · [Tiếng Việt](README.vi.md) · [Ví dụ Trước vs. Sau](examples/BEFORE_AFTER.md)
 
@@ -118,6 +118,27 @@ Mặc định từ chối ghi đè nếu dự án đã có file rule (trừ khi 
 - **Dám phản biện thẳng** khi yêu cầu có lỗi thiết kế rõ ràng.
 - **Sửa đúng chỗ cần sửa**, tái sử dụng hàm sẵn có của repo.
 - **Luôn có bằng chứng chạy thật** trước khi báo xong.
+
+---
+
+## CLI & Hook kiểm soát đi kèm (`unslop`)
+
+Ngoài bộ file rule, `unslop-mind` có sẵn CLI Python 0 dependency (`scripts/unslop.py`) và hook tùy chọn cho Git / Claude Code:
+
+```bash
+# 1. Quét git diff tìm dấu hiệu code rác (nuốt lỗi catch{}, print/console.log sót, TODO, đẻ nhiều file)
+python scripts/unslop.py audit --staged --strict
+
+# 2. Kiểm tra dự án đã cài đủ rule cho những agent nào
+python scripts/unslop.py doctor /duong-dan/toi/du-an
+
+# 3. Xuất mẫu Stream Trace 5 dòng hoặc kiểm tra tính hợp lệ
+python scripts/unslop.py trace --template
+```
+
+Ép kiểm tra tự động (tùy chọn):
+- **Git pre-commit hook:** copy `hooks/pre-commit` vào `.git/hooks/pre-commit` (`chmod +x`).
+- **Claude Code Stop hook:** xem `hooks/claude-settings.example.json` để tự chạy `unslop audit` mỗi khi Claude làm xong task.
 
 ---
 

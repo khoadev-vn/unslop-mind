@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Optional pre-commit hook for unslop-mind.
+# Copy to .git/hooks/pre-commit and chmod +x .git/hooks/pre-commit.
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+if [[ -f "$REPO_ROOT/scripts/unslop.py" ]]; then
+  python3 "$REPO_ROOT/scripts/unslop.py" audit "$REPO_ROOT" --staged --strict
+fi

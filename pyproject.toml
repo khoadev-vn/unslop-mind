@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unslop-mind"
+version = "1.1.0"
+description = "Five parallel coding thinking streams plus a zero-dependency diff auditor, Stream Trace validator, and rule doctor."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Nguyen Vo Anh Khoa" }]
+keywords = ["ai-agents", "claude-code", "cursor", "codex", "skills", "mental-models"]
+dependencies = []
+
+[project.scripts]
+unslop = "scripts.unslop:main"
+
+[tool.setuptools]
+packages = ["scripts"]

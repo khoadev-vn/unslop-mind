@@ -21,6 +21,10 @@ REQUIRED_FILES = (
     "examples/BEFORE_AFTER.md",
     "scripts/install.sh",
     "scripts/install.ps1",
+    "scripts/unslop.py",
+    "hooks/pre-commit",
+    "hooks/claude-settings.example.json",
+    "pyproject.toml",
     "README.md",
     "README.vi.md",
     "LICENSE",
@@ -40,6 +44,8 @@ STREAM_FILES = (
 EXECUTABLE_SCRIPTS = (
     "scripts/install.sh",
     "scripts/verify_repo.py",
+    "scripts/unslop.py",
+    "hooks/pre-commit",
 )
 
 STREAM_TAGS = ("[DATA]", "[CUT]", "[INVERT]", "[GROUND]", "[PROOF]")

@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 [![Agents](https://img.shields.io/badge/Works%20with-Claude%20Code%20%7C%20Cursor%20%7C%20Codex%20%7C%20Gemini%20%7C%20Copilot-blue.svg)](#installation)
-[![CI](https://img.shields.io/badge/CI-verified-success.svg)](.github/workflows/ci.yml)
+[![CI](https://github.com/khoadev-vn/unslop-mind/actions/workflows/ci.yml/badge.svg)](https://github.com/khoadev-vn/unslop-mind/actions/workflows/ci.yml)
 
 [English](README.md) · [Tiếng Việt](README.vi.md) · [Before vs. After Examples](examples/BEFORE_AFTER.md)
 
@@ -127,6 +127,27 @@ You will notice the behavioral shift on the first non-trivial prompt:
 ## When to Skip the Trace
 
 For trivial one-line edits (typos, formatting, simple renames), Unslop Mind explicitly skips the 5-line trace and executes directly — no ceremony when it isn't needed.
+
+---
+
+## Built-in CLI & Guardrail Hooks (`unslop`)
+
+Beyond prompt rules, `unslop-mind` includes a zero-dependency Python CLI (`scripts/unslop.py`) and optional Git / Claude Code hooks:
+
+```bash
+# 1. Audit your staged or working diff for AI slop (silent catches, debug logs, TODOs, file sprawl)
+python scripts/unslop.py audit --staged --strict
+
+# 2. Check which AI agent rules are active in any project
+python scripts/unslop.py doctor /path/to/your-project
+
+# 3. Print a Stream Trace template or validate a PR/commit trace
+python scripts/unslop.py trace --template
+```
+
+Optional enforcement:
+- **Git pre-commit hook:** copy `hooks/pre-commit` to `.git/hooks/pre-commit` (`chmod +x`).
+- **Claude Code Stop hook:** see `hooks/claude-settings.example.json` to run `unslop audit` automatically when Claude finishes a task.
 
 ---
 
