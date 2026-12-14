@@ -15,7 +15,7 @@ Usage: install.sh [TARGET] [--force] [--backup] [--agent <all|claude|cursor|code
 Options:
   TARGET                 Target repository directory (default: .)
   --force                Overwrite existing rule files
-  --backup               Save existing files to <file>.bak before overwriting
+  --backup               Save existing files to <file>.bak (then .bak.1, ...) before overwriting
   --agent <name>         Install only for a specific agent (default: all)
   -h, --help             Show this help message
 EOF
@@ -75,7 +75,12 @@ install_file() {
 
   if [[ -e "$dst" ]]; then
     if [[ "$BACKUP" -eq 1 ]]; then
-      cp -- "$dst" "${dst}.bak"
+      local bak="${dst}.bak" n=1
+      while [[ -e "$bak" || -L "$bak" ]]; do
+        bak="${dst}.bak.$n"
+        n=$((n + 1))
+      done
+      cp -- "$dst" "$bak"
     elif [[ "$FORCE" -ne 1 ]]; then
       echo "Refusing to overwrite existing '$rel_dst' (use --force or --backup)." >&2
       exit 1
