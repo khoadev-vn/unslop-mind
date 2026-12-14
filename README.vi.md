@@ -85,24 +85,28 @@ Xem đủ 4 tình huống thực tế trong [examples/BEFORE_AFTER.md](examples/
 
 ### Cách B — Thả file trực tiếp vào dự án
 
-| Agent / IDE | File sử dụng |
-|-------------|--------------|
-| **Claude Code** | `CLAUDE.md` (hoặc `skills/unslop-mind/SKILL.md`) |
-| **Codex / OpenCode / Aider / Windsurf** | `AGENTS.md` |
-| **Gemini CLI / Antigravity** | `GEMINI.md` hoặc `skills/unslop-mind/SKILL.md` |
+| Agent / IDE | Đường dẫn trong dự án của bạn |
+|-------------|-------------------------------|
+| **Claude Code** | `CLAUDE.md` (và/hoặc `.claude/skills/unslop-mind/SKILL.md`) |
+| **Codex / OpenCode / Aider / Windsurf** | `AGENTS.md` (và/hoặc `.agents/skills/unslop-mind/SKILL.md`) |
+| **Gemini CLI / Antigravity** | `GEMINI.md` (và/hoặc `.agents/skills/unslop-mind/SKILL.md`) |
 | **Cursor** | `.cursor/rules/unslop-mind.mdc` |
 | **GitHub Copilot** | `.github/copilot-instructions.md` |
 
-### Cách C — Cài tự động cho mọi agent
+### Cách C — Cài tự động (an toàn, không tự ghi đè file cũ)
+
+Mặc định từ chối ghi đè nếu dự án đã có file rule (trừ khi thêm `--force` hoặc `--backup`), và hỗ trợ chọn riêng 1 agent bằng `--agent`:
 
 **Windows (PowerShell):**
 ```powershell
 .\scripts\install.ps1 -Target C:\duong-dan\toi\du-an
+.\scripts\install.ps1 -Target C:\duong-dan\toi\du-an -Backup -Agent claude
 ```
 
 **macOS / Linux:**
 ```bash
 ./scripts/install.sh /duong-dan/toi/du-an
+./scripts/install.sh /duong-dan/toi/du-an --backup --agent claude
 ```
 
 ---

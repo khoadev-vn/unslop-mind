@@ -86,24 +86,28 @@ See 4 full scenarios (feature, bug fix, refactor, pushing back on a bad design) 
 ### Option B — Drop into a single project
 Copy the file for your agent directly into your repo:
 
-| Agent / Tool | File |
-|--------------|------|
-| **Claude Code** | `CLAUDE.md` (or `skills/unslop-mind/SKILL.md`) |
-| **Codex / OpenCode / Aider / Windsurf** | `AGENTS.md` |
-| **Gemini CLI / Antigravity** | `GEMINI.md` or `skills/unslop-mind/SKILL.md` |
+| Agent / Tool | Target path in your project |
+|--------------|-----------------------------|
+| **Claude Code** | `CLAUDE.md` (and/or `.claude/skills/unslop-mind/SKILL.md`) |
+| **Codex / OpenCode / Aider / Windsurf** | `AGENTS.md` (and/or `.agents/skills/unslop-mind/SKILL.md`) |
+| **Gemini CLI / Antigravity** | `GEMINI.md` (and/or `.agents/skills/unslop-mind/SKILL.md`) |
 | **Cursor** | `.cursor/rules/unslop-mind.mdc` |
 | **GitHub Copilot** | `.github/copilot-instructions.md` |
 
-### Option C — One-command installer (all agents at once)
+### Option C — One-command installer (safe by default)
+
+Refuses to overwrite existing rule files unless `--force` or `--backup` is passed, and supports installing for a single agent with `--agent`:
 
 **macOS / Linux:**
 ```bash
 ./scripts/install.sh /path/to/your-project
+./scripts/install.sh /path/to/your-project --backup --agent claude
 ```
 
 **Windows (PowerShell):**
 ```powershell
 .\scripts\install.ps1 -Target C:\path\to\your-project
+.\scripts\install.ps1 -Target C:\path\to\your-project -Backup -Agent claude
 ```
 
 ---

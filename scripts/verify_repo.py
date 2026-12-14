@@ -4,10 +4,12 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 
 REQUIRED_FILES = (
+    ".gitattributes",
     "CLAUDE.md",
     "AGENTS.md",
     "GEMINI.md",
@@ -35,6 +37,11 @@ STREAM_FILES = (
     "README.vi.md",
 )
 
+EXECUTABLE_SCRIPTS = (
+    "scripts/install.sh",
+    "scripts/verify_repo.py",
+)
+
 STREAM_TAGS = ("[DATA]", "[CUT]", "[INVERT]", "[GROUND]", "[PROOF]")
 
 
@@ -56,6 +63,25 @@ def verify(repo_root: Path) -> list[str]:
         for tag in STREAM_TAGS:
             if tag not in text:
                 errors.append(f"MISSING TAG {tag} in {rel}")
+
+    for rel in EXECUTABLE_SCRIPTS:
+        path = repo_root / rel
+        if path.is_file():
+            raw = path.read_bytes()
+            if b"\r\n" in raw:
+                errors.append(f"CRLF LINE ENDINGS in {rel} (expected LF)")
+
+    if (repo_root / ".git").exists():
+        for rel in EXECUTABLE_SCRIPTS:
+            proc = subprocess.run(
+                ["git", "-C", str(repo_root), "ls-files", "--stage", "--", rel],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            line = proc.stdout.strip()
+            if line and not line.startswith("100755 "):
+                errors.append(f"MISSING +x BIT (expected 100755) on {rel}: {line}")
 
     plugin_path = repo_root / ".claude-plugin" / "plugin.json"
     if plugin_path.is_file():
