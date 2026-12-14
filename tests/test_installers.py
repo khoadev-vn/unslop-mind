@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 import sys
@@ -128,6 +129,65 @@ class TestInstallers(unittest.TestCase):
             self.skipTest("bash test runs on Linux/macOS")
         script = str(REPO_ROOT / "scripts" / "install.sh")
         self._assert_backups_keep_original(["bash", script, str(self.target), "--backup"])
+
+    def _link_dir(self, src: Path, dst: Path) -> None:
+        if sys.platform == "win32":  # a junction needs no administrator rights
+            subprocess.run(["cmd", "/c", "mklink", "/J", str(dst), str(src)], check=True, capture_output=True)
+        else:
+            os.symlink(src, dst)
+
+    def _assert_refused_without_writing(self, cmd: list[str]) -> None:
+        before = sorted(self.target.rglob("*"))
+        proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        self.assertNotEqual(proc.returncode, 0, proc.stdout)
+        self.assertEqual(sorted(self.target.rglob("*")), before)
+
+    def _check_unsafe_targets(self, base: list[str], force: str) -> None:
+        outside = Path(self.tmp.name) / "outside"
+        outside.mkdir()
+
+        with self.subTest("existing later file"):
+            path = self.target / ".github" / "copilot-instructions.md"
+            path.parent.mkdir()
+            path.write_text("mine", encoding="utf-8")
+            self._assert_refused_without_writing(base)
+            shutil.rmtree(path.parent)
+
+        with self.subTest("linked folder"):
+            self._link_dir(outside, self.target / ".claude")
+            self._assert_refused_without_writing([*base, force])
+            self.assertEqual(list(outside.iterdir()), [])
+            (self.target / ".claude").rmdir() if sys.platform == "win32" else (self.target / ".claude").unlink()
+
+        with self.subTest("folder where a file goes"):
+            (self.target / "GEMINI.md").mkdir()
+            self._assert_refused_without_writing([*base, force])
+            (self.target / "GEMINI.md").rmdir()
+
+        with self.subTest("file where a folder goes"):
+            (self.target / ".cursor").write_text("x", encoding="utf-8")
+            self._assert_refused_without_writing([*base, force])
+            (self.target / ".cursor").unlink()
+
+        if sys.platform != "win32":  # file symlinks need administrator rights on Windows
+            with self.subTest("linked file"):
+                (outside / "rules.md").write_text("mine", encoding="utf-8")
+                os.symlink(outside / "rules.md", self.target / "GEMINI.md")
+                self._assert_refused_without_writing([*base, force])
+                self.assertEqual((outside / "rules.md").read_text(encoding="utf-8"), "mine")
+
+    def test_ps1_refuses_unsafe_targets(self) -> None:
+        shell = shutil.which("pwsh") or shutil.which("powershell")
+        if not shell:
+            self.skipTest("PowerShell not available")
+        script = str(REPO_ROOT / "scripts" / "install.ps1")
+        self._check_unsafe_targets([shell, "-NoProfile", "-File", script, "-Target", str(self.target)], "-Force")
+
+    def test_sh_refuses_unsafe_targets(self) -> None:
+        if sys.platform == "win32" or not shutil.which("bash"):
+            self.skipTest("bash test runs on Linux/macOS")
+        script = str(REPO_ROOT / "scripts" / "install.sh")
+        self._check_unsafe_targets(["bash", script, str(self.target)], "--force")
 
 
 if __name__ == "__main__":
